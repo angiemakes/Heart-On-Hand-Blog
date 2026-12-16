@@ -11,17 +11,16 @@ export default function Hero() {
       <Heading
         as="h1"
         fontFamily="font-heading3"
-        fontSize="text-5xl sm:text-7xl lg:text-8xl"
-        fontWeight="font-normal"
+        fontSize="text-6xl sm:text-8xl lg:text-9xl"
+        fontWeight="font-bold"
         lineHeight="leading-[0.95]"
         textAlign="text-center"
         color="text-accent6-light"
         margin="mb-8"
         className="uppercase"
       >
-        Not your average <br />
-        <span className="text-accent4">creative</span>{' '}
-        <span className="text-accent3">biz blog</span>
+        The <span className="text-accent4">studio</span> <br />
+        <span className="text-accent3">journal</span>
       </Heading>
       <Paragraph
         color="text-accent3"
@@ -29,7 +28,7 @@ export default function Hero() {
         className="mx-auto max-w-2xl"
       >
         Marketing, money, mindset and the real-life side of running a handmade
-        business. Grab a cup of something and pull up a chair.
+        business. New posts most weeks, written between batches.
       </Paragraph>
     </Section>
   )

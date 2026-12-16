@@ -4,56 +4,27 @@ import { clsx } from 'clsx'
 import { Link } from '@/components/link'
 import { Icon } from '@/components/icon'
 
+const base = clsx(
+  'inline-flex items-center justify-center text-center',
+  'uppercase tracking-[0.15em] font-bold',
+  'transition-colors duration-200 disabled:opacity-40'
+)
+
 const variants = {
   primary: {
-    light: clsx(
-      'inline-flex items-center justify-center',
-      'rounded-full border border-transparent bg-contrast-dark shadow-md',
-      'text-body',
-      'disabled:bg-contrast-dark disabled:opacity-40 hover:bg-contrast',
-      'transition-colors duration-200'
-    ),
-    dark: clsx(
-      'inline-flex items-center justify-center',
-      'rounded-full border border-transparent bg-body shadow-md',
-      'text-contrast-dark',
-      'disabled:bg-body disabled:opacity-40 hover:bg-body-light',
-      'transition-colors duration-200'
-    ),
+    light: clsx(base, 'bg-accent text-accent-contrast hover:bg-accent-dark'),
+    dark: clsx(base, 'bg-body text-contrast-dark hover:bg-accent3'),
   },
   secondary: {
-    light: clsx(
-      'relative inline-flex items-center justify-center',
-      'rounded-full border border-transparent bg-body/35 shadow-md ring-1 ring-accent4-light/15',
-      'after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_2px_1px_#ffffff4d]',
-      'text-contrast-dark',
-      'disabled:bg-body/25 disabled:opacity-40 hover:bg-body/25',
-      'transition-colors duration-200'
-    ),
-    dark: clsx(
-      'relative inline-flex items-center justify-center',
-      'rounded-full border border-transparent bg-contrast-dark/15 shadow-md ring-1 ring-body/15',
-      'after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_2px_1px_#00000040]',
-      'text-body',
-      'disabled:bg-contrast-dark/15 disabled:opacity-40 hover:bg-contrast-dark/20',
-      'transition-colors duration-200'
-    ),
+    light: clsx(base, 'bg-accent2 text-accent3 hover:bg-accent2-light'),
+    dark: clsx(base, 'bg-accent4 text-contrast-dark hover:bg-accent4-light'),
   },
   outline: {
     light: clsx(
-      'inline-flex items-center justify-center',
-      'rounded-full border border-transparent shadow-sm ring-2 ring-inset ring-contrast-dark',
-      'text-contrast-dark',
-      'disabled:bg-transparent disabled:opacity-40 hover:bg-contrast-dark/5',
-      'transition-colors duration-200'
+      base,
+      'ring-1 ring-inset ring-contrast-dark text-contrast-dark hover:bg-contrast-dark/5'
     ),
-    dark: clsx(
-      'inline-flex items-center justify-center',
-      'rounded-full border border-transparent shadow-sm ring-2 ring-inset ring-body',
-      'text-body',
-      'disabled:bg-transparent disabled:opacity-40 hover:bg-body/5',
-      'transition-colors duration-200'
-    ),
+    dark: clsx(base, 'ring-1 ring-inset ring-body text-body hover:bg-body/10'),
   },
   /* Brand button: square corners, spaced capitals; colours come from className */
   brand: {
@@ -85,16 +56,10 @@ const variants = {
 }
 
 const sizes = {
-  small: clsx('px-4 py-[calc(--spacing(1.5)-1px)]', 'text-sm font-medium'),
-  default: clsx('px-6 py-[calc(--spacing(2)-1px)]', 'text-base font-medium'),
-  medium: clsx(
-    'px-6 lg:px-8 py-[calc(--spacing(2)-1px)] lg:py-[calc(--spacing(3)-1px)]',
-    'text-lg font-medium'
-  ),
-  large: clsx(
-    'px-8 lg:px-10 py-[calc(--spacing(3)-1px)] lg:py-[calc(--spacing(4)-1px)]',
-    'text-xl font-medium'
-  ),
+  small: 'px-5 py-2.5 text-xs',
+  default: 'px-7 py-3.5 text-xs sm:text-sm',
+  medium: 'px-8 py-4 text-sm',
+  large: 'px-10 py-5 text-sm sm:text-base',
 }
 
 type ButtonProps = {

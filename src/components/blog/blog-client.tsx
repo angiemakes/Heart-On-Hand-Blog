@@ -226,7 +226,7 @@ function BlogClientInner({
                   openSidebar(post.slug, post.metadata.title || '')
                 }
               >
-                <div className="bg-body rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div className="group/card overflow-hidden">
                   {post.metadata.featuredImage && (
                     <div className="relative overflow-hidden w-full">
                       <Link
@@ -240,7 +240,8 @@ function BlogClientInner({
                           width={post.metadata.featuredImage.width}
                           height={post.metadata.featuredImage.height}
                           alt={post.metadata.title || ''}
-                          className="w-full h-auto block"
+                          className="block w-full object-cover transition-transform duration-500 group-hover/card:scale-[1.03]"
+                          aspect="aspect-[4/5]"
                           rounded="rounded-none"
                           onLoad={() => {
                             if (isMasonryEnabled) {
@@ -251,15 +252,18 @@ function BlogClientInner({
                       </Link>
                     </div>
                   )}
-                  <div className="w-full flex flex-col text-center p-6 gap-4">
+                  <div className="w-full flex flex-col text-left pt-5 pb-2 gap-2 border-b border-contrast/15">
                     {post.metadata.categories &&
                       post.metadata.categories.length > 0 && (
-                        <div className="flex flex-wrap justify-center gap-2">
+                        <div className="flex flex-wrap gap-3">
                           {post.metadata.categories.map(
                             (category: string, idx: number) => (
                               <Link
                                 key={idx}
-                                className="bg-body-light text-contrast text-xs px-3 py-[1px] rounded-full outline-0"
+                                className={clsx(
+                                  'text-xs font-bold uppercase tracking-[0.15em] outline-0',
+                                  categoryColor(category)
+                                )}
                                 href={`/category/${getSlug(category)}`}
                                 onClick={(e) => e.preventDefault()}
                               >
@@ -278,18 +282,20 @@ function BlogClientInner({
                     >
                       <Heading
                         as="h3"
-                        fontWeight="font-semibold"
+                        fontWeight="font-normal"
+                        fontSize="text-2xl sm:text-3xl"
+                        lineHeight="leading-tight"
                         margin="mb-0"
-                        className="!text-xl"
+                        className="transition-colors group-hover/card:text-accent"
                       >
                         {post.metadata.title}
                       </Heading>
                     </Link>
                     {post.metadata.date && (
-                      <span className="font-medium text-accent mb-0!">
+                      <span className="mb-3! font-heading2 text-xs uppercase tracking-[0.2em] text-contrast-light">
                         {DateTime.fromISO(post.metadata.date, {
                           zone: 'utc',
-                        }).toFormat('MM/dd/yyyy')}
+                        }).toFormat('LLLL d, yyyy')}
                       </span>
                     )}
                   </div>
@@ -315,6 +321,20 @@ function BlogClientInner({
       <AsyncSidebarRenderer />
     </>
   )
+}
+
+const categoryColors = [
+  'text-accent2',
+  'text-accent4-dark',
+  'text-accent6-dark',
+  'text-accent5-dark',
+  'text-accent',
+]
+
+function categoryColor(category: string) {
+  let sum = 0
+  for (const ch of category) sum += ch.charCodeAt(0)
+  return categoryColors[sum % categoryColors.length]
 }
 
 // Main exported component with provider wrapper

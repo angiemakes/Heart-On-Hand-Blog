@@ -22,7 +22,7 @@ const freebies = [
   },
   {
     tag: 'Mini-course',
-    tagClass: 'bg-accent5',
+    tagClass: 'bg-accent5-light',
     title: 'Five Days to a Shop People Remember',
     text: 'One short lesson a day straight to your inbox.',
   },
@@ -34,7 +34,7 @@ const freebies = [
   },
   {
     tag: 'Planner',
-    tagClass: 'bg-accent5',
+    tagClass: 'bg-accent5-light',
     title: 'A Gentle 90-Day Content Plan',
     text: 'Three posts a week, planned around your making seasons.',
   },
@@ -66,9 +66,9 @@ export default function Downloads() {
               textTransform="uppercase"
               color="text-contrast-dark"
               margin="mb-6"
-              className={`tag-hex px-6 py-2 ${item.tagClass}`}
+              className={`tag-ribbon ${item.tagClass}`}
             >
-              Free {item.tag}
+              {item.tag}
             </Label>
             <Heading
               as="h2"
@@ -89,7 +89,7 @@ export default function Downloads() {
             </Paragraph>
             <Icon
               icon={downloadIcon}
-              className="absolute right-5 bottom-5 h-5 w-5 text-contrast-light transition-colors group-hover:text-accent"
+              className="absolute bottom-5 left-1/2 h-5 w-5 -translate-x-1/2 text-contrast-light transition-colors group-hover:text-accent"
             />
           </Link>
         ))}

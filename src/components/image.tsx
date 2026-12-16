@@ -47,7 +47,7 @@ export function Image({
   aspect,
   lazy = true,
 }: ImageProps) {
-  const defaultRounded = 'rounded-lg'
+  const defaultRounded = 'rounded-none'
 
   // A link to an image file opens in the lightbox
   const isMediaLink = Boolean(

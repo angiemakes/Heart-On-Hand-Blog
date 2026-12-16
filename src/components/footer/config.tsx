@@ -59,6 +59,7 @@ export const rightColumn: FooterLink[] = [
   { label: 'Courses', href: '/courses' },
   { label: 'Member Login', href: '/courses#member-login' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Style Guide', href: '/style-guide' },
 ]
 
 /**
@@ -95,16 +96,16 @@ export const instagramPhotos = [
     alt: 'Matcha latte on a yellow coaster',
   },
   {
-    src: 'https://speedwell-cdn.gallop.software/images/layout-1/pexels-diva-plavalaguna-6937932-md.jpg',
+    src: '/images/portraits/potter-portrait-md.jpg',
     width: 700,
-    height: 467,
-    alt: 'Planning a website on a whiteboard',
+    height: 869,
+    alt: 'A potter smiling at her wheel',
   },
   {
-    src: 'https://speedwell-cdn.gallop.software/images/profiles/pexels-ekaterina-bolovtsova-5393594-md.jpg',
+    src: '/images/portraits/studio-founder-portrait-md.jpg',
     width: 700,
-    height: 1050,
-    alt: 'Portrait of a creative woman',
+    height: 869,
+    alt: 'A creative founder laughing at her studio desk',
   },
   {
     src: 'https://speedwell-cdn.gallop.software/images/layout-1/pexels-mareklevak-2265482-md.jpg',

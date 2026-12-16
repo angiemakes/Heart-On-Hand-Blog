@@ -48,15 +48,15 @@ export default function Hero() {
           >
             Honest, practical conversations about building a creative business:
             the marketing that actually works, the money talk nobody else has,
-            and interviews with makers who grew something they love without
-            losing themselves along the way.
+            and interviews with makers who grew something they love on their own
+            terms.
           </Paragraph>
           <Buttons>
             <Button
               href="https://podcasts.apple.com"
               variant="brand"
               icon={podcastIcon}
-              className="rounded-full bg-accent2 text-accent3 hover:bg-accent2-light"
+              className="bg-accent2 text-accent3 hover:bg-accent2-light"
             >
               Apple Podcasts
             </Button>
@@ -64,7 +64,7 @@ export default function Hero() {
               href="https://open.spotify.com"
               variant="brand"
               icon={spotifyIcon}
-              className="rounded-full bg-body text-contrast-dark hover:bg-accent3"
+              className="bg-body text-contrast-dark hover:bg-accent3"
             >
               Spotify
             </Button>
@@ -72,23 +72,26 @@ export default function Hero() {
               href="https://youtube.com/@heartonhand"
               variant="brand"
               icon={youtubeIcon}
-              className="rounded-full bg-body text-contrast-dark hover:bg-accent3"
+              className="bg-body text-contrast-dark hover:bg-accent3"
             >
               YouTube
             </Button>
           </Buttons>
         </Column>
         <Column>
-          <Image
-            src="https://speedwell-cdn.gallop.software/images/profiles/pexels-ekaterina-bolovtsova-5393594-md.jpg"
-            width={700}
-            height={1050}
-            alt="Podcast host portrait"
-            rounded="rounded-t-full"
-            aspect="aspect-[3/4]"
-            lazy={false}
-            className="mx-auto w-4/5 object-cover object-top shadow-xl"
-          />
+          <div className="relative mx-auto w-4/5">
+            <div className="absolute inset-0 translate-x-4 translate-y-4 bg-accent2" />
+            <Image
+              src="https://speedwell-cdn.gallop.software/images/profiles/pexels-ekaterina-bolovtsova-5393594-md.jpg"
+              width={700}
+              height={1050}
+              alt="Podcast host portrait"
+              rounded="rounded-none"
+              aspect="aspect-[3/4]"
+              lazy={false}
+              className="relative w-full object-cover object-top"
+            />
+          </div>
         </Column>
       </Columns>
     </Section>

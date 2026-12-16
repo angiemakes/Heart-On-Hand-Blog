@@ -30,7 +30,7 @@ export default function MemberLogin() {
         textAlign="text-center"
         margin="mb-6"
       >
-        Already a member?
+        Back for more lessons?
       </Heading>
       <Paragraph
         color="text-accent3"
@@ -48,7 +48,7 @@ export default function MemberLogin() {
         iconPlacement="after"
         className="bg-accent2 text-accent3 hover:bg-accent2-light"
       >
-        Click here to log in
+        Open my courses
       </Button>
     </Section>
   )

@@ -9,7 +9,7 @@ import {
   FormProtection,
 } from '@/components/form'
 import { Image } from '@/components/image'
-import { Accent } from '@/components/accent'
+import { Span } from '@/components/span'
 
 export default function ContactForm() {
   return (
@@ -76,12 +76,22 @@ export default function ContactForm() {
             className="object-cover object-top absolute inset-0 w-full h-full"
             lazy={false}
           />
-          <Accent
-            className="absolute -top-[5%] lg:-top-[10%] right-[5%] lg:right-[5%] xl:-right-[10%] z-30 -rotate-[10deg]"
-            color="text-body"
-          >
-            say hi
-          </Accent>
+          <div className="absolute -bottom-8 -left-4 z-30 flex h-32 w-32 -rotate-12 flex-col items-center justify-center rounded-full bg-accent6 text-center sm:-left-8 sm:h-36 sm:w-36">
+            <Span
+              fontSize="text-[11px]"
+              color="text-contrast-dark"
+              className="font-bold tracking-[0.2em] uppercase"
+            >
+              Write anytime
+            </Span>
+            <Span
+              fontSize="text-3xl"
+              color="text-contrast-dark"
+              className="font-heading italic"
+            >
+              say hi
+            </Span>
+          </div>
         </Column>
       </Columns>
     </Section>

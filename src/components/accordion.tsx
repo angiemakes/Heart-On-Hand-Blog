@@ -27,14 +27,16 @@ export function Accordion({
     <div className={clsx('w-full', className)}>
       <Disclosure
         as="div"
-        className="py-4"
+        className="py-2"
         defaultOpen={false}
       >
         {({ open }) => (
           <>
-            <DisclosureButton className="group flex w-full items-center justify-between text-left cursor-pointer bg-body2 hover:bg-body2/80 p-4">
+            <DisclosureButton className="group flex w-full items-center justify-between gap-4 text-left cursor-pointer border border-contrast/15 bg-body-light px-6 py-5 hover:border-contrast/40">
               <Heading
                 as="h3"
+                fontSize="text-xl sm:text-2xl"
+                fontWeight="font-normal"
                 margin="mb-0"
               >
                 {headingText}
@@ -51,7 +53,7 @@ export function Accordion({
               </motion.div>
             </DisclosureButton>
 
-            <DisclosurePanel className="mt-8 text-sm leading-5 text-body/50 max-w-3xl">
+            <DisclosurePanel className="border-x border-b border-contrast/15 bg-body-light px-6 pt-2 pb-6 text-base text-contrast-dark">
               {children}
             </DisclosurePanel>
           </>

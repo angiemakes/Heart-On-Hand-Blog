@@ -59,7 +59,7 @@ export function CardContact({
     <a
       href={href}
       className={clsx(
-        'group rounded-lg flex items-center gap-6 justify-center w-full p-5',
+        'group flex items-center gap-6 justify-center w-full p-6 border border-contrast/10',
         finalColor,
         // Custom className can override or extend default styles
         className
@@ -84,7 +84,7 @@ export function CardContact({
         {copy && (
           <button
             onClick={handleCopy}
-            className="relative flex size-11 flex-none items-center justify-center rounded-full bg-body-light text-contrast-light hover:bg-body-dark transition-colors cursor-grab"
+            className="relative flex size-11 flex-none items-center justify-center bg-body-light text-contrast-light hover:bg-body-dark transition-colors cursor-grab"
             aria-label="Copy to clipboard"
           >
             <Icon
@@ -102,7 +102,7 @@ export function CardContact({
         <span
           className={clsx(
             finalIconColor,
-            'flex size-11 flex-none items-center justify-center rounded-full'
+            'flex size-11 flex-none items-center justify-center'
           )}
         >
           <Icon

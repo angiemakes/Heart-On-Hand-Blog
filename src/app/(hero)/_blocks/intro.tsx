@@ -1,66 +1,74 @@
 import { Heading } from '@/components/heading'
 import { Paragraph } from '@/components/paragraph'
+import { Label } from '@/components/label'
 import { Button } from '@/components/button'
 import { Section } from '@/components/section'
+import { Columns, Column } from '@/components/columns'
+import arrowRightIcon from '@iconify/icons-heroicons/arrow-right-20-solid'
 
 export default function Intro() {
   return (
     <Section
       id="hello"
-      className="watercolor bg-accent4 py-24 sm:py-32"
-      innerAlign="content"
+      className="bg-body py-16 sm:py-20"
     >
-      <Heading
-        as="h2"
-        fontSize="text-3xl sm:text-5xl"
-        fontWeight="font-normal"
-        lineHeight="leading-snug"
-        textAlign="text-center"
-        color="text-contrast-dark"
-        margin="mb-10"
+      <Columns
+        cols="grid-cols-1 lg:grid-cols-[3fr_2fr]"
+        gap="gap-10 lg:gap-20"
+        align="items-center"
       >
-        I help{' '}
-        <span className="scribble-underline scribble-cream text-accent-dark">
-          makers
-        </span>
-        , artists and <span className="text-accent2">creative souls</span> turn
-        what they love into{' '}
-        <span className="scribble-circle scribble-olive">steady income</span>{' '}
-        while keeping their{' '}
-        <span className="italic text-accent-dark">freedom</span>,{' '}
-        <span className="italic text-accent2">peace</span> and{' '}
-        <span className="scribble-underline scribble-rust italic">joy</span>{' '}
-        intact.
-      </Heading>
-      <Paragraph
-        color="text-contrast-dark"
-        textAlign="text-center"
-        className="mx-auto max-w-2xl"
-      >
-        You don&apos;t need a huge following or a fourteen-hour day to build a
-        business that fits your life. You need a clear next step and someone in
-        your corner who&apos;s been there. That&apos;s what Heart On Hand is
-        for.
-      </Paragraph>
-      <Paragraph
-        color="text-contrast-dark"
-        textAlign="text-center"
-        margin="mb-10"
-        className="mx-auto max-w-2xl"
-      >
-        Here you&apos;ll find courses, podcast episodes, freebies and honest
-        stories to help you get seen, sell with confidence and grow at a pace
-        that feels good.
-      </Paragraph>
-      <div className="text-center">
-        <Button
-          href="/blog"
-          variant="brand"
-          className="rounded-full bg-accent2 text-accent3 hover:bg-accent2-light"
-        >
-          See what&apos;s new
-        </Button>
-      </div>
+        <Column>
+          <Label
+            fontFamily="font-heading2"
+            letterSpacing="tracking-[0.25em]"
+            textTransform="uppercase"
+            color="text-accent-dark"
+            margin="mb-6"
+          >
+            Who this is for
+          </Label>
+          <Heading
+            as="h2"
+            fontSize="text-4xl sm:text-5xl lg:text-6xl"
+            fontWeight="font-normal"
+            lineHeight="leading-[1.1]"
+            color="text-contrast-dark"
+            margin="mb-0"
+          >
+            The <span className="italic text-accent-dark">potters</span>,
+            painters, knitters and kitchen-table studios who want their craft to
+            become{' '}
+            <span className="bg-accent6 box-decoration-clone px-2 italic">
+              real work
+            </span>{' '}
+            that pays.
+          </Heading>
+        </Column>
+        <Column className="border-t-2 border-dashed border-contrast/30 pt-8 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-10">
+          <Paragraph color="text-contrast-dark">
+            Most makers are brilliant at the making and left to guess at
+            everything else: prices, photos, posting, what to say at a market
+            table. Heart On Hand fills in those gaps, one small and practical
+            lesson at a time.
+          </Paragraph>
+          <Paragraph
+            color="text-contrast-dark"
+            margin="mb-8"
+          >
+            Pick up a free worksheet, play an episode while you work, or take a
+            full course when you&apos;re ready to go deeper.
+          </Paragraph>
+          <Button
+            href="/about"
+            variant="brand"
+            icon={arrowRightIcon}
+            iconPlacement="after"
+            className="bg-contrast-dark text-accent3 hover:bg-contrast"
+          >
+            How it works
+          </Button>
+        </Column>
+      </Columns>
     </Section>
   )
 }

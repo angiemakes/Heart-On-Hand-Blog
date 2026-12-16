@@ -14,14 +14,14 @@ export default function Hero() {
         letterSpacing="tracking-[0.25em]"
         textTransform="uppercase"
         textAlign="text-center"
-        color="text-accent2"
+        color="text-contrast"
         margin="mb-2"
       >
-        Free downloads to grow your creative business
+        Take one, they cost nothing
       </Label>
       <Heading
         as="h1"
-        color="text-accent2"
+        color="text-accent5-dark"
         fontSize="text-7xl sm:text-9xl"
         fontWeight="font-normal"
         textAlign="text-center"

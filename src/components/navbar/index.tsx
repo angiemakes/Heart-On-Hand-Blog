@@ -61,11 +61,11 @@ export function Navbar({
                     scroll={true}
                     href={homeLink}
                     title="Heart On Hand"
-                    className="block lg:hover:bg-contrast-dark/2.5 lg:rounded-lg lg:p-2  outline-none focus:outline-none"
+                    className="block lg:p-2 outline-none focus:outline-none"
                   >
                     <Logo
-                      className="w-[120px] md:w-[200px]"
-                      width={200}
+                      className="w-[170px] md:w-[260px] xl:max-[1439px]:w-[200px] 2xl:w-[300px]"
+                      width={300}
                       dark={dark}
                     />
                   </Link>

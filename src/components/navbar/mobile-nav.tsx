@@ -41,7 +41,7 @@ export function MobileNav({ close }: { close: () => void }): ReactElement {
                       ease: 'easeInOut',
                     }}
                   >
-                    <DisclosureButton className="flex w-full items-center justify-between text-lg font-body font-medium text-contrast focus:outline-none py-2 cursor-pointer pr-2">
+                    <DisclosureButton className="flex w-full items-center justify-between font-heading text-3xl text-contrast focus:outline-none py-2 cursor-pointer pr-2">
                       {label}
                       <Icon
                         icon={chevronDownIcon}
@@ -56,7 +56,7 @@ export function MobileNav({ close }: { close: () => void }): ReactElement {
                             key={item.name}
                             className="group relative flex gap-x-4 py-3 cursor-pointer"
                           >
-                            <div className="mt-1 flex size-10 flex-none items-center justify-center rounded-full bg-body-light">
+                            <div className="mt-1 flex size-10 flex-none items-center justify-center bg-accent4-light/40">
                               <Icon
                                 icon={item.icon}
                                 aria-hidden={true}
@@ -97,7 +97,7 @@ export function MobileNav({ close }: { close: () => void }): ReactElement {
                 <Link
                   href={href}
                   onClick={close}
-                  className="text-lg block font-body font-medium text-contrast py-2 px-0"
+                  className="block font-heading text-3xl text-contrast py-2 px-0"
                 >
                   {label}
                 </Link>
@@ -108,14 +108,14 @@ export function MobileNav({ close }: { close: () => void }): ReactElement {
         {/* Mobile Search Button */}
         <button
           type="button"
-          className="mt-4 w-full flex items-center justify-start rounded-lg py-2.5 pr-3.5 pl-4 text-lg ring-1 ring-contrast outline-none focus:outline-none focus:ring-contrast hover:bg-contrast-dark/2.5"
+          className="mt-4 w-full flex items-center justify-start py-3 pr-3.5 pl-4 font-heading2 text-sm uppercase tracking-[0.2em] border border-contrast outline-none focus:outline-none hover:bg-contrast-dark/2.5"
           onClick={() => setIsSearching(true)}
         >
           <Icon
             icon={searchIcon}
             className="h-5 w-5 flex-none text-contrast hover:text-contrast"
           />
-          <span className="ml-2 text-contrast">Search...</span>
+          <span className="ml-2 text-contrast">Search the site</span>
         </button>
         {/* Mobile Search Modal */}
         <Search
@@ -123,14 +123,14 @@ export function MobileNav({ close }: { close: () => void }): ReactElement {
           setIsOpen={setIsSearching}
         />{' '}
         {/* Mobile Social Media Links */}
-        <div className="flex flex-col gap-3 pt-10 border-t-1 border-contrast mt-10">
+        <div className="flex flex-col gap-3 pt-10 border-t border-contrast/20 mt-10">
           {socialLinks.map((item: SocialLink) => (
             <a
               key={item.name}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-x-3 py-2 text-lg font-body font-medium text-contrast"
+              className="flex items-center gap-x-3 py-2 text-sm font-bold uppercase tracking-[0.15em] text-contrast"
               aria-label={item.name}
             >
               <Icon

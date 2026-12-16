@@ -1,7 +1,6 @@
 import { Container } from '@/components/container'
 import { Logo } from '@/components/logo'
 import Link from 'next/link'
-import { clsx } from 'clsx'
 import { Icon } from '@/components/icon'
 import { Image } from '@/components/image'
 import { Paragraph } from '@/components/paragraph'
@@ -19,14 +18,14 @@ import type { FooterLink, SocialLink } from './config'
 
 function SocialLinks() {
   return (
-    <div className="flex justify-center">
+    <div className="-ml-2 flex">
       {socialLinks.map((item: SocialLink) => (
         <a
           key={item.name}
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg p-2 text-accent3 transition-colors duration-200 hover:text-accent4-light"
+          className="p-2 text-accent3 transition-colors duration-200 hover:text-accent4-light"
           aria-label={item.name}
         >
           <Icon
@@ -39,29 +38,17 @@ function SocialLinks() {
   )
 }
 
-function PhotoStrip() {
+function InstagramGrid() {
   return (
-    <div className="relative mx-auto max-w-[1800px] px-4 lg:px-10">
-      <a
-        href={instagram.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="tag-hex absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 bg-accent4 px-10 py-3 font-heading2 text-sm tracking-[0.25em] text-contrast-dark uppercase transition-colors hover:bg-accent4-light"
-      >
-        {instagram.handle}
-      </a>
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7">
-        {instagramPhotos.map((photo, i) => (
+    <div>
+      <div className="grid grid-cols-3 gap-2">
+        {instagramPhotos.slice(0, 6).map((photo) => (
           <a
             key={photo.src}
             href={instagram.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={clsx(
-              'group block overflow-hidden',
-              i >= 3 && 'hidden sm:block',
-              i >= 4 && 'sm:hidden lg:block'
-            )}
+            className="group block overflow-hidden"
           >
             <Image
               src={photo.src}
@@ -69,12 +56,20 @@ function PhotoStrip() {
               height={photo.height}
               alt={photo.alt}
               rounded="rounded-none"
-              aspect="aspect-[3/5]"
+              aspect="aspect-square"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </a>
         ))}
       </div>
+      <a
+        href={instagram.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-block font-heading2 text-sm tracking-[0.2em] text-accent4 uppercase hover:text-accent4-light"
+      >
+        Follow {instagram.handle} →
+      </a>
     </div>
   )
 }
@@ -82,15 +77,15 @@ function PhotoStrip() {
 function FooterLinks() {
   const links: FooterLink[] = [...leftColumn, ...rightColumn]
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold tracking-[0.15em] uppercase">
-      <li className="text-accent3">
-        &copy; {DateTime.now().year} {copyrightName}
-      </li>
+    <ul className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-bold tracking-[0.15em] uppercase">
       {links.map((link) => (
-        <li key={link.href}>
+        <li
+          key={link.href}
+          className="whitespace-nowrap"
+        >
           <Link
             href={link.href}
-            className="text-accent3 transition-colors hover:text-accent4-light"
+            className="text-accent3 transition-colors hover:text-accent4"
           >
             {link.label}
           </Link>
@@ -102,53 +97,59 @@ function FooterLinks() {
 
 export function Footer() {
   return (
-    <footer className="bg-body pt-12">
-      <div className="watercolor bg-accent">
-        <PhotoStrip />
-        <Container className="py-14">
-          <div className="flex flex-col items-center text-center">
+    <footer className="bg-contrast-dark">
+      <div className="h-3 bg-[linear-gradient(90deg,var(--color-accent)_0_25%,var(--color-accent4)_25%_50%,var(--color-accent6)_50%_75%,var(--color-accent2)_75%_100%)]" />
+      <Container className="py-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-16">
+          <div>
             <Logo
               dark={true}
-              width={180}
+              width={170}
               className="mb-6"
             />
             <Paragraph
               color="text-accent3"
-              fontWeight="font-semibold"
-              textAlign="text-center"
-              fontSize="text-lg"
-              margin="mb-4"
-              className="max-w-3xl"
+              margin="mb-6"
+              className="max-w-sm"
             >
-              Come say hi on{' '}
-              <a
-                href={instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="scribble-underline scribble-rose font-bold text-accent3! no-underline!"
-              >
-                Instagram
-              </a>
-              , where I share behind-the-scenes from the studio, quick
-              marketing tips for makers, and the occasional very messy craft
-              table.
+              Studio snaps, works in progress and quick marketing tips land on
+              Instagram most days. Follow along, and tag me in what you&apos;re
+              making.
             </Paragraph>
             <SocialLinks />
-            <div className="mt-10 w-full border-t border-accent3/25 pt-8">
-              <FooterLinks />
-              <Paragraph
-                fontSize="text-xs"
-                color="text-accent3"
-                textAlign="text-center"
-                margin="mb-0"
-                className="mt-6 flex items-center justify-center gap-1 opacity-80"
-              >
-                <WebMaster />
-              </Paragraph>
-            </div>
           </div>
-        </Container>
-      </div>
+          <div>
+            <Paragraph
+              fontSize="text-xs"
+              color="text-accent4"
+              margin="mb-5"
+              className="font-heading2 tracking-[0.25em] uppercase"
+            >
+              Around the studio
+            </Paragraph>
+            <FooterLinks />
+          </div>
+          <InstagramGrid />
+        </div>
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-dashed border-accent3/30 pt-8 sm:flex-row">
+          <Paragraph
+            fontSize="text-xs"
+            color="text-accent3"
+            margin="mb-0"
+            className="tracking-[0.15em] uppercase"
+          >
+            &copy; {DateTime.now().year} {copyrightName}
+          </Paragraph>
+          <Paragraph
+            fontSize="text-xs"
+            color="text-accent3"
+            margin="mb-0"
+            className="flex items-center gap-1 opacity-80"
+          >
+            <WebMaster />
+          </Paragraph>
+        </div>
+      </Container>
     </footer>
   )
 }

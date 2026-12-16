@@ -33,7 +33,7 @@ export function MobileNavButton({
       <button
         onClick={() => setIsOpen(true)}
         className={clsx(
-          'lg:hidden rounded-lg transition-colors duration-200 p-2 cursor-pointer -mr-2 focus:outline-none focus:ring-0',
+          'lg:hidden transition-colors duration-200 p-2 cursor-pointer -mr-2 focus:outline-none focus:ring-0',
           dark
             ? 'text-body hover:text-body/80'
             : 'text-accent hover:text-accent-dark'
@@ -61,7 +61,7 @@ export function MobileNavButton({
           <div className="flex justify-end h-full">
             <DialogPanel
               transition
-              className="pointer-events-auto h-full bg-body2 shadow-xl text-left align-middle overflow-hidden overflow-y-auto scrollbar-hide w-full duration-500 ease-in-out transition data-[closed]:translate-x-full [-webkit-overflow-scrolling:touch]"
+              className="pointer-events-auto h-full bg-body text-left align-middle overflow-hidden overflow-y-auto scrollbar-hide w-full duration-500 ease-in-out transition data-[closed]:translate-x-full [-webkit-overflow-scrolling:touch]"
             >
               <div className="relative flex items-center justify-start flex-col h-full pt-6 pb-14">
                 {/* Header */}

@@ -1,5 +1,5 @@
 import { Heading } from '@/components/heading'
-import { Accent } from '@/components/accent'
+import { Span } from '@/components/span'
 import clsx from 'clsx'
 
 interface FancyHeadingProps {
@@ -42,14 +42,14 @@ export function FancyHeading({
         margin="mb-0"
         id={generatedId}
       >
-        <span className="lg:pr-[25%] block">{text}</span>{' '}
-        <Accent
-          className="lg:pl-[15%] lg:-mt-6"
+        <span className="block">{text}</span>{' '}
+        <Span
+          fontSize="text-sm"
           color="text-contrast-dark"
-          fontSize="text-6xl sm:text-7xl lg:text-7xl"
+          className="tag-ribbon mt-5 bg-accent4 font-body font-bold tracking-[0.2em] uppercase"
         >
           {accent}
-        </Accent>
+        </Span>
       </Heading>
     </div>
   )

@@ -147,14 +147,14 @@ export const TIME_SLOTS = generateTimeSlots()
 // ============================================================================
 
 export const inputBaseStyles = `
-  w-full rounded-lg bg-body2 p-4 text-contrast font-medium 
-  outline outline-2 -outline-offset-1 outline-accent2/25 
-  placeholder:text-contrast/50 
-  focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-accent2/80 focus:ring-0
+  w-full bg-body-light px-4 py-3.5 text-contrast font-medium
+  border border-contrast/25
+  placeholder:text-contrast/55 placeholder:text-xs placeholder:uppercase placeholder:tracking-[0.2em]
+  focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-accent focus:ring-0
 `
 
 export const triggerButtonStyles = `
-  w-full flex items-center gap-3 rounded-lg bg-body2 px-4 py-3 text-contrast font-medium
+  w-full flex items-center gap-3 bg-body-light border border-contrast/25 px-4 py-3 text-contrast font-medium
   outline outline-2 -outline-offset-1 outline-accent2/25
   hover:outline-accent2/50 transition-colors cursor-pointer
 `

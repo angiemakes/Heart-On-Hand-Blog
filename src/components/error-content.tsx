@@ -1,7 +1,7 @@
 'use client'
 
 import { Section } from '@/components/section'
-import { Accent } from '@/components/accent'
+import { Span } from '@/components/span'
 import { Heading } from '@/components/heading'
 import { Paragraph } from '@/components/paragraph'
 import { Buttons } from '@/components/buttons'
@@ -24,14 +24,15 @@ export function ErrorContent({
       innerAlign="content"
       className={className}
     >
-      <Accent
-        color="text-accent2"
-        textAlign="text-center"
-        display="block"
-        margin="mb-4"
-      >
-        oops
-      </Accent>
+      <div className="mb-6 text-center">
+        <Span
+          fontSize="text-sm"
+          color="text-contrast-dark"
+          className="tag-ribbon bg-accent4 font-bold tracking-[0.2em] uppercase"
+        >
+          Oops
+        </Span>
+      </div>
       <Heading
         as="h1"
         textAlign="text-center"

@@ -17,7 +17,7 @@ export default function Hero() {
         color="text-accent4-light"
         margin="mb-4"
       >
-        The Heart On Hand course library
+        Courses
       </Label>
       <Heading
         as="h1"

@@ -1,7 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "speedwell",
+  "name": "heart-on-hand",
+  "routes": [
+    { "pattern": "heartonhand.angiemakes.com", "custom_domain": true }
+  ],
   "compatibility_date": "2026-07-19",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
@@ -11,7 +14,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "speedwell"
+      "service": "heart-on-hand"
     }
   ],
   // Cloudflare Email Service, used for form mail when EMAIL_DOMAIN is set. The

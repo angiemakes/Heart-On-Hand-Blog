@@ -44,10 +44,10 @@ export function DesktopNav({
                   <PopoverBackdrop className="fixed inset-0 z-40" />
                   <PopoverButton
                     className={clsx(
-                      'flex h-full cursor-pointer items-center px-4 py-3 text-lg font-body font-medium bg-blend-multiply focus:outline-none rounded-lg',
+                      'flex h-full cursor-pointer items-center px-2.5 py-3 text-sm font-body font-bold uppercase tracking-[0.1em] xl:px-4 xl:tracking-[0.15em] transition-colors focus:outline-none',
                       dark
-                        ? 'text-body hover:bg-body/10'
-                        : 'text-contrast data-hover:bg-contrast-dark/[2.5%]'
+                        ? 'text-body hover:text-accent4-light'
+                        : 'text-contrast hover:text-accent'
                     )}
                   >
                     {label}
@@ -74,7 +74,7 @@ export function DesktopNav({
                           : (dropdown.columns ?? 1) === 2
                             ? 'max-w-2xl'
                             : 'max-w-2xl xl:max-w-4xl'
-                      } flex-auto overflow-hidden rounded-3xl bg-body2 text-sm/6 shadow-lg ring-1 ring-accent/20`}
+                      } flex-auto overflow-hidden bg-body-light text-sm/6 shadow-md border border-contrast/10`}
                     >
                       <div
                         className={`p-4 ${
@@ -92,9 +92,9 @@ export function DesktopNav({
                             href={item.href}
                             prefetch={true}
                             scroll={true}
-                            className="group relative flex gap-x-6 rounded-lg p-4 hover:bg-contrast-dark/[2.5%] cursor-pointer"
+                            className="group relative flex gap-x-5 border-b border-contrast/10 p-4 last:border-b-0 hover:bg-body2 cursor-pointer"
                           >
-                            <span className="mt-1 flex size-11 flex-none items-center justify-center rounded-full bg-body-light group-hover:bg-body-light/50">
+                            <span className="mt-1 flex size-10 flex-none items-center justify-center bg-accent4-light/40">
                               <Icon
                                 icon={item.icon}
                                 aria-hidden={true}
@@ -102,7 +102,7 @@ export function DesktopNav({
                               />
                             </span>
                             <span className="flex flex-col">
-                              <span className="font-medium text-contrast">
+                              <span className="font-heading text-lg text-contrast group-hover:text-accent">
                                 {item.name}
                               </span>
                               <span className="mt-1 text-contrast-light">
@@ -121,10 +121,10 @@ export function DesktopNav({
             <Link
               href={href}
               className={clsx(
-                'flex items-center px-4 py-3 text-lg font-body font-medium bg-blend-multiply rounded-lg',
+                'flex items-center px-2.5 py-3 text-sm font-body font-bold uppercase tracking-[0.1em] xl:px-4 xl:tracking-[0.15em] transition-colors',
                 dark
-                  ? 'text-body hover:bg-body/10'
-                  : 'text-contrast hover:bg-contrast-dark/[2.5%]'
+                  ? 'text-body hover:text-accent4-light'
+                  : 'text-contrast hover:text-accent'
               )}
             >
               {label}

@@ -9,6 +9,7 @@ import Freebies from './_blocks/freebies'
 import Podcast from './_blocks/podcast'
 import Blog from './_blocks/blog'
 import Courses from './_blocks/courses'
+import Testimonials from './_blocks/testimonials'
 import Hello from './_blocks/hello'
 import Newsletter from './_blocks/newsletter'
 
@@ -22,6 +23,7 @@ function Content() {
       <Podcast />
       <Blog />
       <Courses />
+      <Testimonials />
       <Hello />
       <Newsletter />
     </>

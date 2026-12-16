@@ -5,6 +5,7 @@ import { Span } from '@/components/span'
 import { Button } from '@/components/button'
 import { Link } from '@/components/link'
 import { Section } from '@/components/section'
+import { Grid } from '@/components/grid'
 import loginIcon from '@iconify/icons-lucide/log-in'
 
 const courses = [
@@ -31,87 +32,102 @@ const courses = [
   },
 ]
 
+const drops = ['drop-orange', 'drop-pink', 'drop-green']
+
 export default function Courses() {
   return (
     <Section
       id="courses"
-      className="py-24 sm:py-32"
-      imageSrc="https://speedwell-cdn.gallop.software/images/layout-1/pexels-diva-plavalaguna-6937932-lg.jpg"
-      imageAlt="Mapping out a website plan on a whiteboard"
-      overlayColor="bg-accent2/40"
+      className="bg-accent6-light py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-xl overflow-hidden rounded-2xl bg-body shadow-2xl">
-        <Label
-          fontFamily="font-heading3"
-          fontSize="text-sm"
-          letterSpacing="tracking-[0.15em]"
-          textTransform="uppercase"
-          textAlign="text-right"
-          color="text-accent-contrast"
-          margin="mb-0"
-          className="bg-accent px-6 py-2"
-        >
-          The Heart On Hand course library
-        </Label>
-        <div className="divide-y divide-contrast/10 px-8 sm:px-10">
-          {courses.map((course) => (
-            <Link
-              key={course.number}
-              href="/courses"
-              className="group block py-8"
+      <Label
+        fontFamily="font-heading2"
+        letterSpacing="tracking-[0.25em]"
+        textTransform="uppercase"
+        color="text-contrast"
+        margin="mb-4"
+      >
+        Courses made to be finished
+      </Label>
+      <Heading
+        as="h2"
+        fontSize="text-5xl sm:text-6xl"
+        fontWeight="font-normal"
+        color="text-contrast-dark"
+        margin="mb-14"
+        className="max-w-3xl"
+      >
+        Three courses, <span className="italic">one</span> small step at a time
+      </Heading>
+      <Grid
+        cols="grid-cols-1 lg:grid-cols-3"
+        gap="gap-10"
+        className="mb-16"
+      >
+        {courses.map((course, i) => (
+          <Link
+            key={course.title}
+            href="/courses"
+            className={`group drop flex flex-col bg-body-light p-8 transition-transform duration-300 hover:-translate-y-1 ${drops[i % drops.length]}`}
+          >
+            <Span
+              fontSize="text-6xl"
+              color="text-accent-dark"
+              className="mb-6 block font-heading italic"
             >
-              <div className="mb-2 flex items-baseline gap-3">
-                <Span
-                  fontSize="text-2xl"
-                  color="text-accent"
-                  className="font-heading3"
-                >
-                  {course.number}
-                </Span>
-                <Span
-                  fontSize="text-xs"
-                  color="text-contrast-light"
-                  className="font-heading2 tracking-[0.2em] uppercase"
-                >
-                  {course.kicker}:
-                </Span>
-              </div>
-              <Heading
-                as="h3"
-                fontSize="text-3xl sm:text-4xl"
-                fontWeight="font-normal"
-                margin="mb-3"
-                className="transition-colors group-hover:text-accent"
-              >
-                {course.title}
-              </Heading>
-              <Paragraph
-                variant="small"
-                margin="mb-0"
-              >
-                {course.description}
-              </Paragraph>
-            </Link>
-          ))}
-        </div>
-        <div className="flex flex-col items-center gap-4 bg-body2 px-8 py-6 sm:flex-row sm:justify-between">
-          <Paragraph
-            variant="small"
-            fontWeight="font-semibold"
-            margin="mb-0"
-          >
-            Already enrolled?
-          </Paragraph>
-          <Button
-            href="/courses#member-login"
-            variant="brand"
-            icon={loginIcon}
-            iconPlacement="after"
-            className="bg-accent2 text-accent3 hover:bg-accent2-light"
-          >
-            Member login
-          </Button>
-        </div>
+              {course.number}
+            </Span>
+            <Label
+              fontFamily="font-heading2"
+              fontSize="text-xs"
+              letterSpacing="tracking-[0.2em]"
+              textTransform="uppercase"
+              color="text-contrast-light"
+              margin="mb-2"
+            >
+              {course.kicker}
+            </Label>
+            <Heading
+              as="h3"
+              fontSize="text-3xl"
+              fontWeight="font-normal"
+              margin="mb-4"
+            >
+              {course.title}
+            </Heading>
+            <Paragraph
+              margin="mb-6"
+              className="flex-1"
+            >
+              {course.description}
+            </Paragraph>
+            <Span
+              fontSize="text-sm"
+              color="text-contrast-dark"
+              className="font-bold tracking-[0.15em] uppercase group-hover:text-accent-dark"
+            >
+              Take a look →
+            </Span>
+          </Link>
+        ))}
+      </Grid>
+      <div className="stitch stitch-ink flex flex-wrap items-center justify-between gap-4 bg-body-light px-8 py-7">
+        <Paragraph
+          fontSize="text-lg"
+          color="text-contrast-dark"
+          margin="mb-0"
+        >
+          Already enrolled? Your lessons are waiting.
+        </Paragraph>
+        <Button
+          href="/courses#member-login"
+          variant="brand"
+          icon={loginIcon}
+          iconPlacement="after"
+          className="bg-contrast-dark text-accent3 hover:bg-contrast"
+        >
+          Member login
+        </Button>
       </div>
     </Section>
   )

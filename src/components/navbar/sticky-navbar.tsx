@@ -34,9 +34,7 @@ export function StickyNavbar({
     >
       <Disclosure
         as="header"
-        className={clsx(
-          'bg-body2 shadow-xl py-4 lg:py-4 border-b border-accent/20'
-        )}
+        className={clsx('bg-body py-3 lg:py-3 border-b border-contrast/10')}
       >
         {({ open, close }) => {
           // Close mobile menu when navbar slides up
@@ -54,8 +52,8 @@ export function StickyNavbar({
                       prefetch={true}
                       scroll={true}
                       href={homeLink}
-                      title="Logo"
-                      className="block lg:hover:bg-contrast-dark/2.5 lg:rounded-lg lg:p-2  outline-none focus:outline-none"
+                      title="Heart On Hand"
+                      className="block lg:p-2 outline-none focus:outline-none"
                     >
                       <Logo
                         className=""

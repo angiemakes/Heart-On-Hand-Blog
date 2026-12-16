@@ -57,78 +57,90 @@ const courses = [
   },
 ]
 
+const drops = ['drop-orange', 'drop-pink', 'drop-green']
+
 export default function Library() {
   return (
-    <section className="bg-body2 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl space-y-20 px-6 lg:space-y-28 lg:px-8">
+    <section className="bg-body py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl space-y-24 px-6 lg:space-y-32 lg:px-8">
         {courses.map((course, i) => (
           <div
             key={course.title}
-            className="grid grid-cols-1 items-center lg:grid-cols-2"
+            className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20"
           >
-            <div
-              className={clsx(
-                'relative z-10 bg-body px-8 py-14 text-center shadow-sm sm:px-14',
-                i % 2 === 1 && 'lg:order-2'
-              )}
-            >
-              <Icon
-                icon={course.icon}
-                className="mx-auto mb-6 h-12 w-12 text-contrast"
-              />
+            <div className={clsx(i % 2 === 1 && 'lg:order-2')}>
+              <div className="mb-6 flex items-center gap-4">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-contrast-dark text-accent3">
+                  <Icon
+                    icon={course.icon}
+                    className="h-6 w-6"
+                  />
+                </span>
+                <Label
+                  fontFamily="font-heading2"
+                  letterSpacing="tracking-[0.25em]"
+                  textTransform="uppercase"
+                  color="text-contrast-light"
+                  margin="mb-0"
+                >
+                  Course {String(i + 1).padStart(2, '0')}
+                </Label>
+              </div>
               <Heading
                 as="h2"
                 fontSize="text-4xl sm:text-5xl"
                 fontWeight="font-normal"
-                textAlign="text-center"
                 margin="mb-3"
               >
                 {course.title}
               </Heading>
-              <Label
-                fontFamily="font-heading2"
-                letterSpacing="tracking-[0.25em]"
-                textTransform="uppercase"
-                textAlign="text-center"
-                color="text-accent2"
+              <Paragraph
+                fontSize="text-xl"
+                color="text-accent-dark"
                 margin="mb-6"
+                className="font-heading italic"
               >
                 {course.tagline}
-              </Label>
+              </Paragraph>
               <Paragraph
-                textAlign="text-center"
-                margin="mb-6"
-                className="mx-auto max-w-md"
+                margin="mb-8"
+                className="max-w-lg"
               >
                 {course.text}
               </Paragraph>
-              <Paragraph
-                fontFamily="font-heading"
-                fontSize="text-3xl"
-                textAlign="text-center"
-                color="text-accent"
-                margin="mb-8"
-              >
-                {course.price}
-              </Paragraph>
-              <Button
-                href="/contact"
-                variant="brand"
-                className={course.buttonClass}
-              >
-                {course.button}
-              </Button>
+              <div className="flex flex-wrap items-center gap-6">
+                <Button
+                  href="/contact"
+                  variant="brand"
+                  className={course.buttonClass}
+                >
+                  {course.button}
+                </Button>
+                <Paragraph
+                  fontFamily="font-heading"
+                  fontSize="text-3xl"
+                  color="text-contrast-dark"
+                  margin="mb-0"
+                >
+                  {course.price}
+                </Paragraph>
+              </div>
             </div>
-            <Image
-              {...course.image}
-              alt={course.image.alt}
-              rounded="rounded-none"
-              aspect="aspect-[4/3]"
+            <div
               className={clsx(
-                'w-full object-cover lg:my-12',
-                i % 2 === 1 ? 'lg:order-1' : ''
+                'drop',
+                drops[i % drops.length],
+                i % 2 === 1 && 'lg:order-1'
               )}
-            />
+            >
+              <Image
+                {...course.image}
+                alt={course.image.alt}
+                rounded="rounded-none"
+                aspect="aspect-[4/3]"
+                className="w-full object-cover"
+              />
+            </div>
           </div>
         ))}
       </div>

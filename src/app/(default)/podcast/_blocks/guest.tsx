@@ -35,7 +35,7 @@ export default function Guest() {
         variant="brand"
         icon={arrowRightIcon}
         iconPlacement="after"
-        className="rounded-full bg-accent2 text-accent3 hover:bg-accent2-light"
+        className="bg-accent2 text-accent3 hover:bg-accent2-light"
       >
         Pitch yourself as a guest
       </Button>
