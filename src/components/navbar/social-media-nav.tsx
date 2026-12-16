@@ -49,7 +49,7 @@ export function SocialMediaNav({
           icon={loginIcon}
           className="h-4 w-4"
         />
-        <span className="hidden 2xl:inline">Member login</span>
+        <span className="hidden min-[1760px]:inline">Member login</span>
       </Link>
     </div>
   )

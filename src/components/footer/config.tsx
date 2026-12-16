@@ -50,6 +50,7 @@ export const leftColumn: FooterLink[] = [
   { label: 'Blog', href: '/blog' },
   { label: 'Podcast', href: '/podcast' },
   { label: 'Freebies', href: '/freebies' },
+  { label: 'Shop', href: '/shop' },
 ]
 
 /**

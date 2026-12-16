@@ -64,7 +64,7 @@ export function Navbar({
                     className="block lg:p-2 outline-none focus:outline-none"
                   >
                     <Logo
-                      className="w-[170px] md:w-[260px] xl:max-[1439px]:w-[200px] 2xl:w-[300px]"
+                      className="w-[170px] md:w-[260px] lg:w-[150px] xl:w-[180px] min-[1440px]:w-[230px] 2xl:w-[300px]"
                       width={300}
                       dark={dark}
                     />

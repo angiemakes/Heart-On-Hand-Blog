@@ -42,6 +42,7 @@ export const links: NavLink[] = [
   },
   { href: '/podcast', label: 'Podcast' },
   { href: '/freebies', label: 'Freebies' },
+  { href: '/shop', label: 'Shop' },
   { href: '/contact', label: 'Contact' },
 ]
 

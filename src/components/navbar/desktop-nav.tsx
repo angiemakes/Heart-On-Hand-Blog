@@ -44,7 +44,7 @@ export function DesktopNav({
                   <PopoverBackdrop className="fixed inset-0 z-40" />
                   <PopoverButton
                     className={clsx(
-                      'flex h-full cursor-pointer items-center px-2.5 py-3 text-sm font-body font-bold uppercase tracking-[0.1em] xl:px-4 xl:tracking-[0.15em] transition-colors focus:outline-none',
+                      'flex h-full cursor-pointer items-center px-2 py-3 text-sm font-body font-bold uppercase tracking-[0.06em] xl:px-3 xl:tracking-[0.12em] min-[1440px]:px-4 min-[1440px]:tracking-[0.15em] transition-colors focus:outline-none',
                       dark
                         ? 'text-body hover:text-accent4-light'
                         : 'text-contrast hover:text-accent'
@@ -121,7 +121,7 @@ export function DesktopNav({
             <Link
               href={href}
               className={clsx(
-                'flex items-center px-2.5 py-3 text-sm font-body font-bold uppercase tracking-[0.1em] xl:px-4 xl:tracking-[0.15em] transition-colors',
+                'flex items-center px-2 py-3 text-sm font-body font-bold uppercase tracking-[0.06em] xl:px-3 xl:tracking-[0.12em] min-[1440px]:px-4 min-[1440px]:tracking-[0.15em] transition-colors',
                 dark
                   ? 'text-body hover:text-accent4-light'
                   : 'text-contrast hover:text-accent'
