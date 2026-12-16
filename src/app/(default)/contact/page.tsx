@@ -14,32 +14,44 @@ function Content() {
 }
 
 const metadata: PageMetadata = {
-  title: 'Contact Us - Interior Design Consultation',
+  title: 'Contact Heart On Hand | Courses, Podcast & Collabs',
   description:
-    'Get in touch with our interior design team for a complimentary consultation. Located in the Design District, we specialize in residential and commercial design projects.',
+    'Get in touch with Heart On Hand about courses, podcast guest spots or your creative business. I read every message and usually reply within two working days.',
   slug: 'contact',
   featuredImage: {
-    url: 'https://speedwell-cdn.gallop.software/images/portfolio/pexels-pixabay-161758-lg.jpg',
+    url: 'https://speedwell-cdn.gallop.software/images/profiles/pexels-moose-photos-170195-1587009-lg.jpg',
     width: 1400,
-    height: 933,
+    height: 2100,
   },
-  focusKeyword: 'contact interior design',
-  readingTimeMinutes: 2,
-  publishDate: '2025-09-18T00:00:00Z',
-  modifiedDate: '2025-11-27T00:00:00Z',
+  focusKeyword: 'contact heart on hand',
+  publishDate: '2026-12-16T00:00:00Z',
+  modifiedDate: '2026-12-16T00:00:00Z',
   alternates: {
     canonical: '/contact',
   },
+  authors: [{ name: 'Heart On Hand' }],
   openGraph: {
-    title: 'Contact Us - Interior Design Studio',
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://heartonhand.com/contact',
+    siteName: 'Heart On Hand',
+    title: 'Contact Heart On Hand | Courses, Podcast & Collabs',
     description:
-      'Schedule your complimentary design consultation today. Our award-winning team is ready to transform your space.',
+      'Get in touch with Heart On Hand about courses, podcast guest spots or your creative business. I read every message and usually reply within two working days.',
     image: {
-      url: 'https://speedwell-cdn.gallop.software/images/banner-lg.jpg',
+      url: 'https://speedwell-cdn.gallop.software/images/profiles/pexels-moose-photos-170195-1587009-lg.jpg',
       width: 1400,
-      height: 840,
-      alt: 'Modern interior design studio',
+      height: 2100,
+      alt: 'The founder of Heart On Hand',
     },
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact Heart On Hand | Courses, Podcast & Collabs',
+    description:
+      'Get in touch with Heart On Hand about courses, podcast guest spots or your creative business. I read every message and usually reply within two working days.',
+    image:
+      'https://speedwell-cdn.gallop.software/images/profiles/pexels-moose-photos-170195-1587009-lg.jpg',
   },
 }
 

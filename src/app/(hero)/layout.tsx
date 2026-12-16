@@ -1,5 +1,6 @@
 import { Footer } from '@/components/footer'
 import { Navbar } from '@/components/navbar'
+import { PromoBanner } from '@/components/promo-banner'
 
 export default function HeroLayout({
   children,
@@ -8,8 +9,14 @@ export default function HeroLayout({
 }>) {
   return (
     <>
-      <Navbar hero={true} />
-      {children}
+      <PromoBanner />
+      <div className="relative">
+        <Navbar
+          hero={true}
+          dark={true}
+        />
+        {children}
+      </div>
       <Footer />
     </>
   )

@@ -19,7 +19,12 @@ export default function ContactForm() {
         align="items-start"
       >
         <Column className="mb-10">
-          <Heading as="h1">Let's Create Your Dream Space</Heading>
+          <Heading
+            as="h1"
+            fontWeight="font-normal"
+          >
+            Let&apos;s talk
+          </Heading>
           <Form>
             <FormInput
               name="emailSubject"
@@ -35,10 +40,10 @@ export default function ContactForm() {
               required
             />
             <FormInput
-              name="phone"
-              type="tel"
-              placeholder="Phone*"
-              label="Phone"
+              name="name"
+              type="text"
+              placeholder="Your name*"
+              label="Name"
               required
             />
             <FormInput
@@ -50,7 +55,7 @@ export default function ContactForm() {
             />
             <FormTextArea
               name="message"
-              placeholder="Tell us about your project*"
+              placeholder="What’s on your mind?*"
               rows={4}
               label="Message"
               required
@@ -64,18 +69,18 @@ export default function ContactForm() {
         </Column>
         <Column className="aspect-[8/9] relative">
           <Image
-            src="https://speedwell-cdn.gallop.software/images/portfolio/pexels-pixabay-269218-lg.jpg"
+            src="https://speedwell-cdn.gallop.software/images/profiles/pexels-moose-photos-170195-1587009-lg.jpg"
             width={1400}
-            height={788}
-            alt="Beautiful interior design space"
-            className="object-cover absolute inset-0 w-full h-full"
+            height={2100}
+            alt="The founder of Heart On Hand, smiling"
+            className="object-cover object-top absolute inset-0 w-full h-full"
             lazy={false}
           />
           <Accent
             className="absolute -top-[5%] lg:-top-[10%] right-[5%] lg:right-[5%] xl:-right-[10%] z-30 -rotate-[10deg]"
             color="text-body"
           >
-            connect
+            say hi
           </Accent>
         </Column>
       </Columns>

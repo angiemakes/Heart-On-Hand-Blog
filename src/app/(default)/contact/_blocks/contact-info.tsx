@@ -4,14 +4,14 @@ import { Heading } from '@/components/heading'
 import { Paragraph } from '@/components/paragraph'
 import { Grid } from '@/components/grid'
 import { CardContact } from '@/components/card-contact'
-import phoneIcon from '@iconify/icons-lucide/phone'
-import starIcon from '@iconify/icons-lucide/star'
-import mapPinIcon from '@iconify/icons-lucide/map-pin'
-import printerIcon from '@iconify/icons-lucide/printer'
+import mailIcon from '@iconify/icons-lucide/mail'
+import instagramIcon from '@iconify/icons-mdi/instagram'
+import micIcon from '@iconify/icons-lucide/mic'
+import loginIcon from '@iconify/icons-lucide/log-in'
 
 export default function ContactInfo() {
   return (
-    <Section className="py-20 md:py-30 bg-accent4 relative">
+    <Section className="watercolor relative bg-accent4 py-20 md:py-30">
       <Columns
         gap="gap-10 lg:gap-20"
         cols="grid-cols-1 lg:grid-cols-[2fr_3fr]"
@@ -19,14 +19,17 @@ export default function ContactInfo() {
         align="items-start"
       >
         <Column>
-          <Heading as="h2">Get In Touch</Heading>
-          <Paragraph>
-            We'd love to hear about your design project. Whether you're looking
-            to transform a single room or redesign your entire home, our team is
-            here to bring your vision to life. Schedule a consultation at our
-            Design District studio, give us a call, or send us a message. We
-            typically respond within 24 hours and offer complimentary initial
-            consultations for new clients.
+          <Heading
+            as="h2"
+            fontWeight="font-normal"
+            color="text-contrast-dark"
+          >
+            Other ways to reach me
+          </Heading>
+          <Paragraph color="text-contrast-dark">
+            Questions about a course, a podcast idea, or just want to tell me
+            about your shop? I read every message and reply within two working
+            days. Students can find course help inside the member area too.
           </Paragraph>
         </Column>
         <Column>
@@ -36,29 +39,29 @@ export default function ContactInfo() {
           >
             <CardContact
               className="group"
-              href="tel:5551234567"
-              heading="Call"
-              text="(555) 123-4567"
-              icon={phoneIcon}
+              href="mailto:hello@heartonhand.com"
+              heading="Email"
+              text="hello@heartonhand.com"
+              icon={mailIcon}
               iconColor="text-accent bg-accent3 group-hover:bg-accent3-dark"
             />
             <CardContact
-              href="https://customerreviews.google.com/"
-              heading="Google Reviews"
-              text="See What Our Customers Are Saying"
-              icon={starIcon}
+              href="https://instagram.com/heartonhand"
+              heading="Instagram"
+              text="@heartonhand"
+              icon={instagramIcon}
             />
             <CardContact
-              href="https://www.google.com/maps"
-              heading="Get Directions"
-              text="Visit Our Location"
-              icon={mapPinIcon}
+              href="/podcast"
+              heading="Be a podcast guest"
+              text="Share your story with other makers"
+              icon={micIcon}
             />
             <CardContact
-              href="tel:5559876543"
-              heading="Fax"
-              text="(555) 987-6543"
-              icon={printerIcon}
+              href="/courses#member-login"
+              heading="Course help"
+              text="Log in to the member area"
+              icon={loginIcon}
             />
           </Grid>
         </Column>

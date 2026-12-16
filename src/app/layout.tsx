@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     },
   },
   title: {
-    default: 'Speedwell | Next.js Website Template',
-    template: '%s | Speedwell',
+    default: 'Heart On Hand',
+    template: '%s',
   },
   openGraph: {
-    siteName: 'Speedwell',
+    siteName: 'Heart On Hand',
     locale: 'en_US',
     type: 'website',
   },

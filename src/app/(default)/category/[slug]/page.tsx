@@ -28,10 +28,12 @@ export async function generateMetadata({ params }: PageProps) {
   const categoryTitle = getTitle(category)
 
   const metadata: PageMetadata = {
-    title: categoryTitle ? `${categoryTitle} | Our Journal` : 'Our Journal',
+    title: categoryTitle
+      ? `${categoryTitle} Tips for Creative Businesses | Heart On Hand`
+      : 'The Heart On Hand Blog',
     description: categoryTitle
-      ? `Browse our articles about ${categoryTitle.toLowerCase()}`
-      : 'Browse all articles in our journal',
+      ? `Honest, practical articles about ${categoryTitle.toLowerCase()} for makers, artists and creative small-business owners, from the Heart On Hand blog. Read, try and grow.`
+      : 'Honest, practical articles for makers, artists and creative small-business owners, from the Heart On Hand blog.',
     slug: `category/${slug}`,
   }
 
@@ -64,8 +66,8 @@ export default async function Page({ params }: PageProps) {
 
   const metadata: PageMetadata = {
     title: getTitle(category)
-      ? `${getTitle(category)} | Our Journal`
-      : 'Our Journal',
+      ? `${getTitle(category)} | The Heart On Hand Blog`
+      : 'The Heart On Hand Blog',
   }
 
   return (
@@ -73,7 +75,7 @@ export default async function Page({ params }: PageProps) {
       <Section className="bg-body2 py-20">
         <FancyHeading
           as="h1"
-          text="Our Journal"
+          text="The Blog"
           accent={getTitle(category)}
         />
         <BlogClient

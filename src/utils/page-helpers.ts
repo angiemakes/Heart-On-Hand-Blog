@@ -81,7 +81,7 @@ export function generatePageMetadata(
       url:
         metadata?.openGraph?.url ||
         `${baseURL}${slug ? `/${slug.join('/')}` : ''}`,
-      siteName: metadata?.openGraph?.siteName || 'Speedwell',
+      siteName: metadata?.openGraph?.siteName || 'Heart On Hand',
       title: metadata?.openGraph?.title || metadata?.title || 'Page',
       description:
         metadata?.openGraph?.description ||

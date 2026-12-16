@@ -2,95 +2,22 @@ import localFont from 'next/font/local'
 
 export const bodyFont = localFont({
   src: [
-    {
-      path: '../../_fonts/raleway/raleway-black.woff2',
-      weight: '900',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-blackitalic.woff2',
-      weight: '900',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-bold.woff2',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-bolditalic.woff2',
-      weight: '700',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-extrabold.woff2',
-      weight: '800',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-extrabolditalic.woff2',
-      weight: '800',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-extralight.woff2',
-      weight: '200',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-extralightitalic.woff2',
-      weight: '200',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-italic.woff2',
-      weight: '400',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-light.woff2',
-      weight: '300',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-lightitalic.woff2',
-      weight: '300',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-medium.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-mediumitalic.woff2',
-      weight: '500',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-regular.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-semibold.woff2',
-      weight: '600',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-semibolditalic.woff2',
-      weight: '600',
-      style: 'italic',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-thin.woff2',
-      weight: '100',
-      style: 'normal',
-    },
-    {
-      path: '../../_fonts/raleway/raleway-thinitalic.woff2',
-      weight: '100',
-      style: 'italic',
-    },
+    { path: '../../_fonts/nunito/nunito-extralight.woff2', weight: '200', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-extralightitalic.woff2', weight: '200', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-light.woff2', weight: '300', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-lightitalic.woff2', weight: '300', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-regular.woff2', weight: '400', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-italic.woff2', weight: '400', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-medium.woff2', weight: '500', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-mediumitalic.woff2', weight: '500', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-semibold.woff2', weight: '600', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-semibolditalic.woff2', weight: '600', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-bold.woff2', weight: '700', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-bolditalic.woff2', weight: '700', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-extrabold.woff2', weight: '800', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-extrabolditalic.woff2', weight: '800', style: 'italic' },
+    { path: '../../_fonts/nunito/nunito-black.woff2', weight: '900', style: 'normal' },
+    { path: '../../_fonts/nunito/nunito-blackitalic.woff2', weight: '900', style: 'italic' },
   ],
+  display: 'swap',
 })

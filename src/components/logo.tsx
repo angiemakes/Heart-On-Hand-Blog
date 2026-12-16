@@ -1,11 +1,11 @@
 import { Image } from '@/components/image'
 
-// The logo files and their size, from _data/_studio.json
+// The Heart On Hand logo files and their size (served from public/images)
 const LOGO = {
-  src: 'https://speedwell-cdn.gallop.software/images/logo-md.png',
-  darkSrc: 'https://speedwell-cdn.gallop.software/images/logo-white-md.png',
-  width: 700,
-  height: 414,
+  src: '/images/logo.png',
+  darkSrc: '/images/logo-white.png',
+  width: 1000,
+  height: 461,
 }
 
 interface LogoProps {
@@ -33,7 +33,7 @@ export function Logo({
       src={dark ? LOGO.darkSrc : LOGO.src}
       width={w}
       height={h}
-      alt="Logo"
+      alt="Heart On Hand"
       className={className}
     />
   )

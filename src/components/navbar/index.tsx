@@ -60,7 +60,7 @@ export function Navbar({
                     prefetch={true}
                     scroll={true}
                     href={homeLink}
-                    title="Speedwell"
+                    title="Heart On Hand"
                     className="block lg:hover:bg-contrast-dark/2.5 lg:rounded-lg lg:p-2  outline-none focus:outline-none"
                   >
                     <Logo

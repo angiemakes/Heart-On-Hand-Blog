@@ -33,50 +33,50 @@
   --text-6xl--line-height: 1.3;
 
   /* ── Surface / Background ── */
-  --color-body: #ffffff;
-  --color-body-light: #faf6f4;
-  --color-body-dark: #d9d1ce;
-  --color-body2: #f2eae7;
+  --color-body: #fdfbf6;
+  --color-body-light: #faf6ee;
+  --color-body-dark: #e6dccb;
+  --color-body2: #f4eee1;
 
   /* ── Text / Foreground ── */
-  --color-contrast: #2f0e0a;
-  --color-contrast-light: #53302b;
-  --color-contrast-dark: #190705;
+  --color-contrast: #1b2d4f;
+  --color-contrast-light: #3a4a68;
+  --color-contrast-dark: #0f1c33;
 
   /* ── Overlay (fixed context — image/video scrims) ── */
-  --color-overlay: #000000;
-  --color-overlay-text: #ffffff;
+  --color-overlay: #0f1c33;
+  --color-overlay-text: #fdfbf6;
 
   /* ── Brand Accent 1 ── */
-  --color-accent: #340e0a;
-  --color-accent-light: #4b1c18;
-  --color-accent-dark: #2f0e0a;
-  --color-accent-contrast: #f2eae7;
+  --color-accent: #c65d3b;
+  --color-accent-light: #d47a5c;
+  --color-accent-dark: #a24a2d;
+  --color-accent-contrast: #fdfbf6;
 
-  --color-accent2: #67422f;
-  --color-accent2-light: #8a5a45;
-  --color-accent2-dark: #4a2f20;
-  --color-accent2-contrast: #f2eae7;
+  --color-accent2: #204173;
+  --color-accent2-light: #345a94;
+  --color-accent2-dark: #162e52;
+  --color-accent2-contrast: #f4eee1;
 
-  --color-accent3: #f2ebe1;
-  --color-accent3-light: #f9f5f0;
-  --color-accent3-dark: #e4dacb;
-  --color-accent3-contrast: #2f0e0a;
+  --color-accent3: #f4eee1;
+  --color-accent3-light: #faf6ee;
+  --color-accent3-dark: #e6dccb;
+  --color-accent3-contrast: #1b2d4f;
 
-  --color-accent4: #e9e0d9;
-  --color-accent4-light: #c98a7f;
-  --color-accent4-dark: #9a5248;
-  --color-accent4-contrast: #f2eae7;
+  --color-accent4: #d99686;
+  --color-accent4-light: #e6b2a5;
+  --color-accent4-dark: #c27a69;
+  --color-accent4-contrast: #1b2d4f;
 
-  --color-accent5: #dab9b4;
-  --color-accent5-light: #ead8d3;
-  --color-accent5-dark: #c9a59f;
-  --color-accent5-contrast: #2f0e0a;
+  --color-accent5: #89bda1;
+  --color-accent5-light: #a9d1bb;
+  --color-accent5-dark: #6aa085;
+  --color-accent5-contrast: #1b2d4f;
 
-  --color-accent6: #000000;
-  --color-accent6-light: #333333;
-  --color-accent6-dark: #000000;
-  --color-accent6-contrast: #ffffff;
+  --color-accent6: #a6a549;
+  --color-accent6-light: #bcbb6c;
+  --color-accent6-dark: #85843a;
+  --color-accent6-contrast: #1b2d4f;
 }
 
 * {
@@ -268,5 +268,75 @@
 @layer utilities {
   .animate-confetti-fall {
     animation: confetti-fall cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  }
+}
+
+/* ── Heart On Hand: watercolour wash and hand-drawn marks ── */
+@layer utilities {
+  /* A soft watercolour texture laid over a section's own background colour */
+  .watercolor {
+    position: relative;
+    isolation: isolate;
+  }
+  .watercolor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.009' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.6'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 -0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    mix-blend-mode: soft-light;
+  }
+
+  /* Hand-drawn underline and circle around a word; colour from the scribble-* classes */
+  .scribble-underline,
+  .scribble-circle {
+    position: relative;
+    display: inline-block;
+    --scribble: var(--color-accent4);
+  }
+  .scribble-underline::after,
+  .scribble-circle::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    background-color: var(--scribble);
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+  }
+  .scribble-underline::after {
+    left: -2%;
+    right: -2%;
+    bottom: -0.1em;
+    height: 0.22em;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 45 4, 120 3, 197 8' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .scribble-circle::after {
+    inset: -0.3em -0.45em;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 64' preserveAspectRatio='none'%3E%3Cpath d='M150 7 C 70 -1, 8 12, 9 32 C 10 54, 120 61, 184 48 C 228 38, 222 9, 118 5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .scribble-rose {
+    --scribble: var(--color-accent4);
+  }
+  .scribble-olive {
+    --scribble: var(--color-accent6);
+  }
+  .scribble-sage {
+    --scribble: var(--color-accent5);
+  }
+  .scribble-rust {
+    --scribble: var(--color-accent);
+  }
+  .scribble-cream {
+    --scribble: var(--color-accent3);
+  }
+
+  /* Tag with pointed ends, like a ribbon label */
+  .tag-hex {
+    clip-path: polygon(0.9em 0, calc(100% - 0.9em) 0, 100% 50%, calc(100% - 0.9em) 100%, 0.9em 100%, 0 50%);
   }
 }

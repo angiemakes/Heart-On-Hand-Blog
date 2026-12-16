@@ -5,7 +5,7 @@ import { sendEmail } from '@/utils/send-email'
 export const runtime = 'nodejs'
 
 // Logo shown at the top of the email (URL from _data/_studio.json)
-const LOGO_URL = 'https://speedwell-cdn.gallop.software/images/logo-md.png'
+const LOGO_URL = `${(process.env.NEXT_PUBLIC_PRODUCTION_URL || '').replace(/\/$/, '')}/images/logo.png`
 export const dynamic = 'force-dynamic'
 
 const zone = 'America/Chicago'
@@ -251,7 +251,7 @@ function renderEmailHtml(args: {
     <body>
     <div class="container">
         <div class="content">
-        <img src="${LOGO_URL}" alt="Logo" class="logo" />
+        <img src="${LOGO_URL}" alt="Heart On Hand" class="logo" />
         <h2 style="font-size:1.25rem;margin:0 0 6px">
             ${element?.href ? 'Click - ' + element?.href : 'Click'} - ${element?.innerText || element?.id || ''}
         </h2>

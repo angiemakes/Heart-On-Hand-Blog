@@ -1,75 +1,69 @@
 import { PageWrapper } from '@/components/page-wrapper'
 import { generatePageMetadata, type PageMetadata } from '@/utils/page-helpers'
+import { defaultOGImage } from '@/app/metadata'
 
 import Hero from './_blocks/hero'
-import Spotlight from './_blocks/spotlight'
-import Highlights from './_blocks/highlights'
-import Services from './_blocks/services'
-import Archive from './_blocks/archive'
+import Intro from './_blocks/intro'
+import Quiz from './_blocks/quiz'
+import Freebies from './_blocks/freebies'
+import Podcast from './_blocks/podcast'
+import Blog from './_blocks/blog'
+import Courses from './_blocks/courses'
+import Hello from './_blocks/hello'
+import Newsletter from './_blocks/newsletter'
 
 function Content() {
   return (
     <>
       <Hero />
-      <Spotlight />
-      <Highlights />
-      <Services />
-      <Archive />
+      <Intro />
+      <Quiz />
+      <Freebies />
+      <Podcast />
+      <Blog />
+      <Courses />
+      <Hello />
+      <Newsletter />
     </>
   )
 }
 
+const title = 'Heart On Hand | Courses & Podcast for Creative Businesses'
+const description =
+  'Courses, a weekly podcast and free downloads that help makers, artists and creatives get seen, sell their work and grow a business without burning out.'
+
 const metadata: PageMetadata = {
-  title: 'Speedwell | Premium Next.js Website Template',
-  description:
-    'A beautifully crafted Next.js template with 100+ customizable blocks, built-in SEO optimization, and modern design patterns. Perfect for agencies, startups, and businesses.',
+  title,
+  description,
   keywords: [
-    'next.js template',
-    'react template',
-    'website template',
-    'tailwind css',
-    'typescript',
-    'landing page',
-    'business template',
-    'startup template',
-    'agency template',
-    'modern web design',
-    'responsive design',
-    'seo optimized',
-    'component library',
+    'creative business coaching',
+    'courses for makers',
+    'handmade business tips',
+    'marketing for creatives',
+    'creative business podcast',
+    'sell handmade online',
   ],
-  publishDate: '2024-01-01T00:00:00Z',
-  modifiedDate: '2025-12-22T00:00:00Z',
+  publishDate: '2026-12-16T00:00:00Z',
+  modifiedDate: '2026-12-16T00:00:00Z',
   alternates: {
     canonical: '/',
   },
-  authors: [{ name: 'Gallop Software' }],
+  authors: [{ name: 'Heart On Hand' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://speedwell.gallop.software/',
-    siteName: 'Speedwell',
-    title: 'Speedwell | Premium Next.js Website Template',
-    description:
-      'Build stunning websites faster with Speedwell. A premium Next.js template featuring 100+ blocks, TypeScript, Tailwind CSS, and built-in SEO optimization.',
-    image: {
-      url: 'https://speedwell-cdn.gallop.software/images/banner-lg.jpg',
-      width: 1400,
-      height: 840,
-      alt: 'Speedwell Next.js Template Preview',
-    },
+    url: 'https://heartonhand.com/',
+    siteName: 'Heart On Hand',
+    title,
+    description,
+    image: { ...defaultOGImage, alt: 'Heart On Hand logo' },
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@gallopsoftware',
-    creator: '@gallopsoftware',
-    title: 'Speedwell | Premium Next.js Website Template',
-    description:
-      'Build stunning websites faster with 100+ customizable blocks, TypeScript, Tailwind CSS, and built-in SEO optimization.',
-    image: 'https://speedwell-cdn.gallop.software/images/banner-lg.jpg',
+    title,
+    description,
+    image: defaultOGImage.url,
   },
-  category: 'Web Development',
-  applicationName: 'Speedwell',
   structuredData: [
     {
       '@context': 'https://schema.org',
@@ -79,7 +73,7 @@ const metadata: PageMetadata = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://speedwell.gallop.software',
+          item: 'https://heartonhand.com',
         },
       ],
     },

@@ -40,7 +40,7 @@ function renderValueCell(v: unknown): string {
 }
 
 // Logo shown at the top of the email (URL from _data/_studio.json)
-const LOGO_URL = 'https://speedwell-cdn.gallop.software/images/logo.png'
+const LOGO_URL = `${(process.env.NEXT_PUBLIC_PRODUCTION_URL || '').replace(/\/$/, '')}/images/logo.png`
 
 function renderEmailHtml(payload: Record<string, any>) {
   const rows: string[] = []
@@ -92,7 +92,7 @@ function renderEmailHtml(payload: Record<string, any>) {
     <body>
       <div class="container">
         <div class="content">
-          <img class="logo" src="${LOGO_URL}" alt="Logo" />
+          <img class="logo" src="${LOGO_URL}" alt="Heart On Hand" />
           ${rows.join('')}
         </div>
       </div>

@@ -55,6 +55,19 @@ const variants = {
       'transition-colors duration-200'
     ),
   },
+  /* Brand button: square corners, spaced capitals; colours come from className */
+  brand: {
+    light: clsx(
+      'inline-flex items-center justify-center text-center',
+      'uppercase tracking-[0.15em] font-bold',
+      'transition-colors duration-200'
+    ),
+    dark: clsx(
+      'inline-flex items-center justify-center text-center',
+      'uppercase tracking-[0.15em] font-bold',
+      'transition-colors duration-200'
+    ),
+  },
   text: {
     light: clsx(
       'inline-flex items-center',
@@ -117,7 +130,12 @@ export function Button({
 }: ButtonProps) {
   const variantClass = dark ? variants[variant].dark : variants[variant].light
   // Text variant doesn't use size padding
-  const sizeClass = variant === 'text' ? 'text-sm' : sizes[size]
+  const sizeClass =
+    variant === 'text'
+      ? 'text-sm'
+      : variant === 'brand'
+        ? 'px-7 py-3.5 text-xs sm:text-sm'
+        : sizes[size]
   className = clsx('gallop-button', className, variantClass, sizeClass)
 
   const iconElement = icon ? (

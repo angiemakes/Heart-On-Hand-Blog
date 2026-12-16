@@ -1,125 +1,73 @@
+import { Heading } from '@/components/heading'
 import { Paragraph } from '@/components/paragraph'
 import { Image } from '@/components/image'
-import { Heading } from '@/components/heading'
-import { Button } from '@/components/button'
-import { ButtonPlay } from '@/components/button-play'
-import { Buttons } from '@/components/buttons'
-import { Accent } from '@/components/accent'
-import { Gradient } from '@/components/gradient'
 import { Section } from '@/components/section'
 import { Columns, Column } from '@/components/columns'
-import { VimeoAutoPlayer } from '@/components/vimeo-auto-player'
-import { Video } from '@/components/video'
-import arrowDownIcon from '@iconify/icons-heroicons/arrow-down-20-solid'
-import playCircleIcon from '@iconify/icons-lucide/play-circle'
 
 export default function Hero() {
   return (
-    <>
-      <Gradient className="pt-navbar relative rounded-4xl ring-1 ring-contrast-dark/5 ring-inset overflow-hidden m-2">
-        <div className="mx-auto max-w-[1600px] relative">
+    <Section
+      className="watercolor bg-accent2 pt-navbar overflow-hidden"
+      innerAlign="full"
+    >
+      <Heading
+        as="h1"
+        color="text-accent4"
+        fontSize="text-[clamp(4.5rem,17vw,16rem)]"
+        fontWeight="font-normal"
+        lineHeight="leading-[0.82]"
+        letterSpacing="tracking-tight"
+        textAlign="text-center"
+        margin="mb-0"
+        className="relative z-0 -mt-6 sm:-mt-10"
+      >
+        Heart <br />
+        <span className="italic">On</span> Hand
+      </Heading>
+      <Columns
+        cols="grid-cols-1 lg:grid-cols-[1fr_auto_1fr]"
+        gap="gap-0 lg:gap-6"
+        align="items-end"
+        className="mx-auto max-w-[1500px] px-6"
+      >
+        <Column className="order-2 pb-6 text-center lg:order-1 lg:pb-24">
+          <Paragraph
+            color="text-accent3"
+            fontSize="text-2xl sm:text-3xl"
+            fontWeight="font-bold"
+            lineHeight="leading-snug"
+            textAlign="text-center"
+            margin="mb-0"
+          >
+            Grow the creative business you&apos;ve been{' '}
+            <span className="text-accent4">dreaming</span> about…
+          </Paragraph>
+        </Column>
+        <Column className="order-1 lg:order-2">
           <Image
-            src="https://speedwell-cdn.gallop.software/images/hero-bg-lg.png"
-            width={1400}
-            height={1867}
-            alt=""
-            className="absolute top-0 left-0 w-[95%] sm:w-[60%] lg:w-[40%] h-auto z-0 opacity-15"
-            rounded="rounded-none"
+            src="https://speedwell-cdn.gallop.software/images/profiles/pexels-moose-photos-170195-1587009-md.jpg"
+            width={700}
+            height={1050}
+            alt="Smiling creative business owner holding a bright orange notebook"
+            rounded="rounded-t-full"
+            lazy={false}
+            className="relative z-10 mx-auto -mt-4 w-56 sm:-mt-20 sm:w-80 lg:-mt-48 lg:w-[26rem]"
           />
-          <Columns
-            cols="grid-cols-1 lg:grid-cols-[3fr_2fr]"
-            gap="gap-8 lg:gap-8 xl:gap-16"
-            className="mx-auto max-w-8xl px-6 lg:px-10 relative"
+        </Column>
+        <Column className="order-3 pb-16 text-center lg:pb-24">
+          <Paragraph
+            color="text-accent3"
+            fontSize="text-2xl sm:text-3xl"
+            fontWeight="font-bold"
+            lineHeight="leading-snug"
+            textAlign="text-center"
+            margin="mb-0"
           >
-            <Column className="pt-10">
-              <div className="overflow-hidden rounded-t-full relative h-[500px] lg:h-[800px] w-full mx-auto max-w-2xl lg:max-w-none">
-                <Video
-                  src="https://speedwell-cdn.gallop.software/videos/hero-op.mp4"
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                  aria-label="Ut eiusmod qui ipsum ullamco ipsum incididunt lorem sed et"
-                />
-              </div>
-            </Column>
-            <Column className="py-16 md:py-20">
-              <Accent className="transform -rotate-12 lg:-ml-64 -top-14 relative">
-                timeless
-              </Accent>
-              <Heading as="h1">Crafting Spaces That Inspire</Heading>
-              <Paragraph
-                className="max-w-lg"
-                color="text-contrast"
-              >
-                Transform your home into a sanctuary of style and comfort with
-                our award-winning interior design services. We blend
-                sophisticated aesthetics with functional layouts to create
-                spaces that perfectly reflect your personality and enhance your
-                lifestyle.
-              </Paragraph>
-              <Buttons className="lg:-ml-40">
-                <Button
-                  href="#learn-more"
-                  icon={arrowDownIcon}
-                  iconPlacement="after"
-                >
-                  Discover Our Approach
-                </Button>
-                <ButtonPlay
-                  variant="secondary"
-                  href="#video"
-                  icon={playCircleIcon}
-                  iconPlacement="after"
-                >
-                  Watch Our Latest Project
-                </ButtonPlay>
-              </Buttons>
-            </Column>
-          </Columns>
-        </div>
-      </Gradient>
-      <Section className="relative py-30 overflow-hidden">
-        <div className="absolute inset-0 opacity-30 sm:opacity-50 bg-repeat bg-top-left bg-size-[700px] bg-[url('https://speedwell-cdn.gallop.software/images/geometric-lg.jpg')]"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,1)_0%,rgba(255,255,255,0)_100%),linear-gradient(to_bottom,rgba(255,255,255,1)_0%,rgba(255,255,255,0)_100%),linear-gradient(to_top,rgba(255,255,255,1)_0%,rgba(255,255,255,0)_70%)]"></div>
-        <Accent
-          className="absolute left-[130%] sm:left-[120%] md:left-[110%] xl:left-full top-30 transform rotate-90 origin-top-left z-0 whitespace-nowrap opacity-5 sm:opacity-10"
-          color="text-accent"
-          fontSize="text-[10rem] lg:text-[12rem]"
-          overflowFix="p-4 -ml-4"
-        >
-          elegance
-        </Accent>
-        <div className="relative">
-          <Heading
-            id="learn-more"
-            as="h2"
-            className="max-w-2xl"
-          >
-            Design Excellence Tailored to Your Vision
-          </Heading>
-          <Paragraph className="max-w-lg">
-            Every space tells a story, and we're here to help you tell yours.
-            Our design philosophy centers on creating harmonious environments
-            that balance beauty with practicality, ensuring each room flows
-            seamlessly into the next while maintaining its own distinct
-            character and purpose throughout your home.
+            <span className="text-accent4">…without</span> losing the joy that
+            started it all.
           </Paragraph>
-          <Paragraph className="max-w-lg">
-            From initial consultation to final installation, we guide you
-            through every step of the design process with transparency and
-            expertise. Our team collaborates closely with skilled craftsmen and
-            trusted suppliers to source the finest materials and furnishings,
-            delivering results that exceed expectations and stand the test of
-            time in both quality and style.
-          </Paragraph>
-          <VimeoAutoPlayer
-            videoId="1134529903"
-            id="video"
-            className="mt-16 w-full max-w-5xl"
-          />
-        </div>
-      </Section>
-    </>
+        </Column>
+      </Columns>
+    </Section>
   )
 }
