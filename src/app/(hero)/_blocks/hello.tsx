@@ -28,9 +28,9 @@ export default function Hello() {
             />
           </div>
           <Span
-            fontSize="text-5xl sm:text-6xl"
+            fontSize="text-7xl sm:text-8xl"
             color="text-accent-dark"
-            className="absolute -right-6 -bottom-12 -rotate-6 font-accent sm:-right-12"
+            className="absolute -right-4 -bottom-16 -rotate-6 font-accent whitespace-nowrap sm:-right-16"
           >
             hi, friend!
           </Span>

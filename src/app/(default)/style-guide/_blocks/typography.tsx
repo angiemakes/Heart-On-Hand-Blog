@@ -36,8 +36,8 @@ const fonts = [
   },
   {
     slot: 'Handwriting',
-    family: 'Shadows Into Light',
-    className: 'font-accent text-5xl',
+    family: 'Wild & Rad',
+    className: 'font-accent text-7xl',
     sample: 'hi, friend!',
     usage: 'Little handwritten notes, used sparingly',
   },
