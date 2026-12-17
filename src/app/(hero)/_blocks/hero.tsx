@@ -11,14 +11,13 @@ import arrowRightIcon from '@iconify/icons-heroicons/arrow-right-20-solid'
 export default function Hero() {
   return (
     <Section
-      className="watercolor bg-accent2 pt-navbar pb-20 sm:pb-28"
+      className="watercolor bg-accent2 pt-40 pb-20 sm:pt-44 sm:pb-28 md:pt-48 lg:pt-44 2xl:pt-52"
       innerAlign="wide"
     >
       <Columns
         cols="grid-cols-1 lg:grid-cols-[1.15fr_1fr]"
         gap="gap-14 lg:gap-20"
         align="items-center"
-        className="pt-10 lg:pt-16"
       >
         <Column>
           <Label

@@ -3,7 +3,8 @@
   "main": ".open-next/worker.js",
   "name": "heart-on-hand",
   "routes": [
-    { "pattern": "heartonhand.angiemakes.com", "custom_domain": true }
+    { "pattern": "heartonhand.angiemakes.com", "custom_domain": true },
+    { "pattern": "heartonhand.westwardwebsites.com", "custom_domain": true }
   ],
   "compatibility_date": "2026-07-19",
   "compatibility_flags": ["nodejs_compat"],
